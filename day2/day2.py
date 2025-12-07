@@ -2,7 +2,7 @@ def parse(text: str) -> tuple[int, int]:
     x, y, *_ = map(int, text.split("-"))
     return (x,y)
 
-def check_if_number_repeats(num: int) -> bool:
+def check_if_number_repeats_once(num: int) -> bool:
     number_str = str(num)
     length = len(number_str)
     if length % 2 != 0:
@@ -10,6 +10,8 @@ def check_if_number_repeats(num: int) -> bool:
     middle = length // 2
     return number_str[:middle] == number_str[middle:]
 
+def check_if_number_repeats(num: int) -> bool:
+    pass
 if __name__ == "__main__":
 
     def main():
