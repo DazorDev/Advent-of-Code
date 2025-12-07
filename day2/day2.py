@@ -12,15 +12,12 @@ def check_if_number_repeats_once(num: int) -> bool:
 
 def check_if_number_repeats(num: int) -> bool:
     number_str = str(num)
-    repeats_every = len(number_str) // 2
-    for i in range(repeats_every, 0, -1):
-        if len(number_str) % i != 0:
+    length = len(number_str)
+    for size in range(length // 2, 0, -1):
+        if length % size != 0:
             continue
-        comparison_string = number_str[0:i]
-        found_repeating = True
-        for j in range(i, len(number_str), i):
-            found_repeating &= comparison_string == number_str[j:j+i]
-        if found_repeating:
+        pattern = number_str[:size]
+        if pattern * (length // size) == number_str:
             return True
     return False
 
