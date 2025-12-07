@@ -7,12 +7,8 @@ def check_if_number_repeats(num: int) -> bool:
     length = len(number_str)
     if length % 2 != 0:
         return False
-    middle = int(length / 2)
-    for i in range(0,middle):
-        if number_str[i] == number_str[i+middle]:
-            continue
-        return False
-    return True
+    middle = length // 2
+    return number_str[:middle] == number_str[middle:]
 
 if __name__ == "__main__":
 
