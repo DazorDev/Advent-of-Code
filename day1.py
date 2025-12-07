@@ -24,7 +24,7 @@ def number_of_0_hits(a, b) -> tuple[int, int]:
             acc += 1
     return a, acc
 
-test_file = "/home/dazor/Downloads/test.txt"
+test_file = "./day1.txt"
 
 if __name__ == "__main__":
 
