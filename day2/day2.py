@@ -11,7 +11,19 @@ def check_if_number_repeats_once(num: int) -> bool:
     return number_str[:middle] == number_str[middle:]
 
 def check_if_number_repeats(num: int) -> bool:
-    pass
+    number_str = str(num)
+    repeats_every = len(number_str) // 2
+    for i in range(repeats_every, 0, -1):
+        if len(number_str) % i != 0:
+            continue
+        comparison_string = number_str[0:i]
+        found_repeating = True
+        for j in range(i, len(number_str), i):
+            found_repeating &= comparison_string == number_str[j:j+i]
+        if found_repeating:
+            return True
+    return False
+
 if __name__ == "__main__":
 
     def main():
